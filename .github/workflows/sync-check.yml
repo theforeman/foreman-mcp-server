@@ -54,12 +54,17 @@ jobs:
 
     - name: Compare regenerated files with originals
       run: |
-        if ! diff -u requirements-original.txt requirements.txt || ! diff -u requirements-build-original.txt requirements-build.txt; then
-          echo "ERROR: generated requirements are not in sync with uv.lock"
+        # Build-dependency annotations can vary with metadata traversal; compare pins and hashes.
+        grep -v '^[[:space:]]*#' requirements-original.txt > requirements-original-normalized.txt
+        grep -v '^[[:space:]]*#' requirements.txt > requirements-normalized.txt
+        grep -v '^[[:space:]]*#' requirements-build-original.txt > requirements-build-original-normalized.txt
+        grep -v '^[[:space:]]*#' requirements-build.txt > requirements-build-normalized.txt
+        if ! diff -u requirements-original-normalized.txt requirements-normalized.txt || ! diff -u requirements-build-original-normalized.txt requirements-build-normalized.txt; then
+          echo "ERROR: generated requirement pins or hashes are not in sync with uv.lock"
           echo ""
           echo "The differences above show what needs to be updated."
           echo "To fix this, run: make generate-requirements"
           exit 1
         else
-          echo "Generated requirements are in sync with uv.lock"
+          echo "Generated requirement pins and hashes are in sync with uv.lock"
         fi
