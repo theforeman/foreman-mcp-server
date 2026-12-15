@@ -172,7 +172,6 @@ flit-core==4.2.0 \
     --hash=sha256:84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460
     # via
     #   idna
-    #   installer
     #   markdown-it-py
     #   more-itertools
     #   packaging
@@ -192,7 +191,6 @@ hatch-fancy-pypi-readme==25.1.0 \
     #   jsonschema
     #   platformdirs
     #   pydantic
-    #   python-sbom
 hatch-vcs==0.5.0 \
     --hash=sha256:0395fa126940340215090c344a2bf4e2a77bcbe7daab16f41b37b98c95809ff9 \
     --hash=sha256:b49677dbdc597460cc22d01b27ab3696f5e16a21ecf2700fb01bc28e1f2a04a7
@@ -203,7 +201,6 @@ hatch-vcs==0.5.0 \
     #   jsonschema
     #   jsonschema-specifications
     #   platformdirs
-    #   python-sbom
     #   referencing
     #   uncalled-for
     #   urllib3
@@ -235,7 +232,6 @@ hatchling==1.33.0 \
     #   pydantic-settings
     #   pygments
     #   python-multipart
-    #   python-sbom
     #   referencing
     #   starlette
     #   typing-inspection
@@ -243,10 +239,6 @@ hatchling==1.33.0 \
     #   urllib3
     #   uv-dynamic-versioning
     #   uvicorn
-installer==1.1.0 \
-    --hash=sha256:5adc0c01ce62d809989e246987cd68944fe5df8af562d0358f65b2ab15cb5de7 \
-    --hash=sha256:f55f5728ff61d3dd54dbc5a397cf3f7307cb64b180c20b72afbebf01c9e2c8a0
-    # via python-sbom
 jinja2==3.1.6 \
     --hash=sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d \
     --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
@@ -420,21 +412,17 @@ maturin==1.16.0 \
     --hash=sha256:deacbb204a20326862e194c7df4958e0514a0411c9a3ccf228a00067c11b5c7e \
     --hash=sha256:e285ec9eb10243d45d10417178cb2eb76e0cbb184d0aa4378b503489fa12ee78
     # via
+    #   caio
     #   cryptography
     #   pydantic-core
     #   rpds-py
     #   uv-build
     #   watchfiles
-packageurl-python==0.17.6 \
-    --hash=sha256:1252ce3a102372ca6f86eb968e16f9014c4ba511c5c37d95a7f023e2ca6e5c25 \
-    --hash=sha256:31a85c2717bc41dd818f3c62908685ff9eebcb68588213745b14a6ee9e7df7c9
-    # via python-sbom
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
     --hash=sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
     # via
     #   hatchling
-    #   python-sbom
     #   setuptools-scm
     #   vcs-versioning
     #   wheel
@@ -467,9 +455,9 @@ pycparser==3.12 ; implementation_name != "PyPy" and platform_python_implementati
     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e \
     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6
     # via cffi
-python-sbom==0.5.0 \
-    --hash=sha256:9d9e2075dd8d4ddcc60b52cd58551ec44239a939520bdee5be9f8f715cbae282 \
-    --hash=sha256:fc7b2c46fa40f52e587ac59cada775e83dcac231fafa90b7a71c3554527ddfb6
+python-sbom-backend==0.1.1 \
+    --hash=sha256:59f65df170b6bf9666db937af682f0815f20ca5df6fd498af92b5bdf62871599 \
+    --hash=sha256:d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49
     # via platformdirs
 semantic-version==2.10.0 \
     --hash=sha256:bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c \
@@ -498,7 +486,9 @@ setuptools-scm==10.3.4 \
 tomlkit==0.15.3 \
     --hash=sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1 \
     --hash=sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81
-    # via hatchling
+    # via
+    #   hatchling
+    #   uv-dynamic-versioning
 trove-classifiers==2026.9.21.13 \
     --hash=sha256:0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71 \
     --hash=sha256:8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17
@@ -526,6 +516,27 @@ uv-build==0.11.7 \
     # via
     #   dnspython
     #   py-key-value-aio
+uv-build==0.13.15 \
+    --hash=sha256:1169bde4bcf2209de649df2783014c2cd8c7037884dc36d55613862eead851df \
+    --hash=sha256:13a5b80dfdadfbb5bbe2d4204d7c0cd5209b24fdc203102da3b8990824292d7a \
+    --hash=sha256:2c91b2deed8fa196767be4504ea88c8b072fa6f75ad207adcad9c608985f92be \
+    --hash=sha256:3c9fc3b6a045fe70b54b0461a4d6528cc2aa19675e3e0e846fd3c7e96df29a80 \
+    --hash=sha256:47c12d92d04c74cfa2582c0b6902006f676719eecf602891ea279b4be3d13e1a \
+    --hash=sha256:5535bb46c9ec30d641c8e8859b551682e16c3418fa2a140c17e9a20c9325e79d \
+    --hash=sha256:573fe488e167bf0a08383bbc5a3ba0b942c4943d337c28f2a8d3fe4c2cee86cb \
+    --hash=sha256:63e5c9fb9f69d5c353e1ed4ff2619330fa2772d4abda4ae83bf5766e2a01e5d2 \
+    --hash=sha256:6c4351c81b7c61bfdb2e1e25ceb2029e4c38fd8461829642244914533c35b470 \
+    --hash=sha256:81dc64c17143f4e17c4244217909f83d4954dbc56e36d5fab0007bb6daa21bfe \
+    --hash=sha256:8a80377447923bcf64958ef40b0dc4bfac0d9aac1b4bab6e8f5aa6fecdb5c023 \
+    --hash=sha256:9715caf3d2009004ca10694b9ab3a5d1909ba02b07e95874eef0ee4da179994c \
+    --hash=sha256:a76708a7f22b20a41c69fe4eb9bed9257d98957cf3748ea2a0f2006581ee0bb1 \
+    --hash=sha256:b847b769e79dc313110a8256a01eec134cab90bac1d96be6932a8a8077ed26d5 \
+    --hash=sha256:bcb0c20ad3ac5d91a5d406fca3c5aca1bd38db19b75a10af401a16597840cb3e \
+    --hash=sha256:d6a9728251d3a941d5f38c68d2f240f9028f3df0932a0dc70abde2fb6781dbb8 \
+    --hash=sha256:e932137aac84fc53f0eb1040cead3e094428530c6ddd1471f473c8b89d24f59f \
+    --hash=sha256:f841e80a73f44c11313842327ed0fbcc15d4d6145a16dd74e75d86263dc681f5 \
+    --hash=sha256:fbbda211a728e3ee61d0cbf7408c2e5358ba2da474c3dc1831f7fbb6979e7ad1
+    # via python-sbom-backend
 uv-dynamic-versioning==0.14.1 \
     --hash=sha256:8642db686ce5c50417035e7a257ac73b7e5c3a7a32c33e45bd7e36ba22eeb648 \
     --hash=sha256:f9db710cc2ce9dccf06fab958ad10c45cae43cff70e3eccaa89365b040e98306
@@ -545,11 +556,6 @@ wheel==0.48.0 \
     # via
     #   authlib
     #   httpx-sse
-    #   zipremove
-zipremove==0.10.0 \
-    --hash=sha256:04e15df7083642d5b791e51f597cffef8a92d770ecf5160c529b5a7b53b40100 \
-    --hash=sha256:3c5957c115447b54299d3a23128764b59c4558fc98c4b878ff2dbc5db8a62021
-    # via python-sbom
 
 # The following packages are considered to be unsafe in a requirements file:
 setuptools==84.2.1 \
@@ -559,7 +565,6 @@ setuptools==84.2.1 \
     #   anyio
     #   authlib
     #   cachetools
-    #   caio
     #   calver
     #   certifi
     #   cffi
@@ -589,4 +594,3 @@ setuptools==84.2.1 \
     #   trove-classifiers
     #   vcs-versioning
     #   websockets
-    #   zipremove
