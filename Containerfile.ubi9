@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1797545994
+FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1798008607
 
 USER 0
 

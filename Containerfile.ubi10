@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi10/python-312-minimal:10.3-1797827477
+FROM registry.access.redhat.com/ubi10/python-312-minimal:10.3-1797985372
 
 USER 0
 
